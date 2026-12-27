@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marché Faso</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#F4F6F1;--surface:#FFFFFF;--ink:#17231C;--muted:#566559;--green:#0F5B3A;--on-green:#FFFFFF;--sun:#F2B705;--on-sun:#2B2100;--line:#D5DDD2;--tile:#E8EEE4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1611;--surface:#16231B;--ink:#EDF3EA;--muted:#9DB0A2;--green:#41C283;--on-green:#06210F;--line:#2A3B30;--tile:#1E3025}}
+:root[data-theme="dark"]{--bg:#0E1611;--surface:#16231B;--ink:#EDF3EA;--muted:#9DB0A2;--green:#41C283;--on-green:#06210F;--line:#2A3B30;--tile:#1E3025}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font:800 20px "Bricolage Grotesque",Figtree,sans-serif;text-decoration:none}
+.logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sun);margin-right:8px}
+.hero{padding:24px 0 30px}
+.hero h1{font-size:clamp(34px,8vw,60px);font-weight:800;max-width:15ch}
+.hero p{max-width:46ch;color:var(--muted);font-size:18px;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;background:var(--green);color:var(--on-green)}
+.btn.sun{background:var(--sun);color:var(--on-sun)}
+.btn[aria-disabled="true"],.btn:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h2{font-size:clamp(26px,5vw,36px);margin-bottom:18px}
+section{padding:24px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.vendor{text-decoration:none}
+.vendor:hover{border-color:var(--green)}
+.tile{height:110px;border-radius:10px;background:var(--tile);display:grid;place-items:center;font-size:48px}
+.card h3{font-size:20px}
+.muted{color:var(--muted);font-size:15px;margin:0}
+.price{font-weight:600;font-size:18px}
+.qty{display:flex;align-items:center;gap:12px;margin-top:auto}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.qty output{min-width:24px;text-align:center;font-weight:600}
+.back{display:inline-block;margin:6px 0 14px;font-weight:600}
+.join{background:var(--green);color:var(--on-green);border-radius:16px;padding:22px}
+.join p{margin:10px 0 16px;max-width:52ch}
+.join .btn{background:var(--sun);color:var(--on-sun)}
+.ticket{background:var(--surface);border:2px dashed var(--green);border-radius:16px;padding:20px;max-width:560px}
+.ticket ul{list-style:none;margin:0 0 12px;padding:0}
+.ticket li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ticket .empty{color:var(--muted);border:0}
+.total{display:flex;justify-content:space-between;font:800 24px "Bricolage Grotesque",Figtree,sans-serif;margin:8px 0 16px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,select{width:100%;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px Figtree,sans-serif}
+.ticket .btn{width:100%;margin-top:18px}
+footer{padding:24px 0 90px;color:var(--muted);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);display:none;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+.bar.on{display:flex}
+.bar b{font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="logo" href="#"><i></i>Marché Faso</a></header>
+  <main id="app"></main>
+  <footer>© Marché Faso · Burkina Faso</footer>
+</div>
+<div class="bar" id="bar"><b id="barTotal"></b><button class="btn" id="goTicket" type="button">Voir ma commande</button></div>
+
+<script>
+// ✏️ MODIFIEZ ICI : votre contact et la liste des vendeurs.
+// Les vendeurs et leurs produits sont dans le fichier vendors.json.
+const PLATFORM_WHATSAPP = "22646764906";
+let VENDORS = [];
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("fr-FR") + " FCFA";
+const app = $("app");
+let vendor = null, cart = {};
+
+function home() {
+  vendor = null; cart = {}; syncBar();
+  document.title = "Marché Faso";
+  app.innerHTML = banner() + `
+    <div class="hero"><h1>Achetez local, commandez sur WhatsApp.</h1>
+    <p>Choisissez une boutique, composez votre commande en FCFA, payez par Orange Money ou Moov Money.</p></div>
+    <section><h2>Les boutiques</h2><div class="grid">` +
+    VENDORS.map(v => `<a class="card vendor" href="#${v.slug}"><div class="tile" aria-hidden="true">${v.icon}</div>
+      <h3>${v.name}</h3><p class="muted">${v.tagline}</p><p class="muted">${v.city}</p></a>`).join("") +
+    `</div></section>
+    <section><div class="join"><h2>Vous vendez ? Ouvrez votre boutique.</h2>
+    <p>Votre boutique en ligne avec votre propre lien, des commandes qui arrivent sur votre WhatsApp. La plateforme prélève 1 % de commission sur chaque vente.</p>
+    <a class="btn" href="https://wa.me/${PLATFORM_WHATSAPP}?text=${encodeURIComponent("Bonjour, je voudrais ouvrir ma boutique sur Marché Faso.")}" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a></div></section>`;
+}
+
+function shop(v) {
+  vendor = v; cart = {};
+  document.title = v.name + " · Marché Faso";
+  app.innerHTML = `
+    <a class="back" href="#">← Toutes les boutiques</a>
+    <div class="hero" style="padding-top:0"><h1>${v.name}</h1><p>${v.tagline} · ${v.city}</p></div>
+    <section><div class="grid" id="grid">` +
+    v.products.map(p => `<article class="card"><div class="tile" aria-hidden="true">${p.icon}</div>
+      <h3>${p.name}</h3><p class="muted">${p.desc}</p><div class="price">${fmt(p.price)}</div>
+      <div class="qty"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Retirer ${p.name}">−</button>
+      <output id="q${p.id}">0</output>
+      <button type="button" data-id="${p.id}" data-d="1" aria-label="Ajouter ${p.name}">+</button></div></article>`).join("") +
+    `</div></section>
+    <section><h2>Ma commande</h2><div class="ticket" id="ticket">
+      <ul id="lines"></ul>
+      <div class="total"><span>Total</span><span id="total">0 FCFA</span></div>
+      <label for="name">Votre nom</label><input id="name" autocomplete="name" placeholder="Ex. Awa Ouédraogo">
+      <label for="place">Quartier de livraison</label><input id="place" placeholder="Ex. Ouaga 2000">
+      <label for="pay">Paiement</label>
+      <select id="pay"><option>Orange Money</option><option>Moov Money</option><option>Espèces à la livraison</option></select>
+      <button class="btn" id="payOnline" type="button" disabled>Payer en ligne (Orange Money)</button>
+      <a class="btn sun" id="send" aria-disabled="true" href="#" target="_blank" rel="noopener">Envoyer ma commande sur WhatsApp</a>
+    </div></section>`;
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest("button[data-id]");
+    if (!b) return;
+    const id = +b.dataset.id;
+    cart[id] = Math.max(0, (cart[id] || 0) + +b.dataset.d);
+    $("q" + id).textContent = cart[id];
+    update();
+  });
+  ["name", "place", "pay"].forEach(id => $(id).addEventListener("input", update));
+  $("send").addEventListener("click", e => { if ($("send").getAttribute("aria-disabled") === "true") e.preventDefault(); });
+  $("payOnline").addEventListener("click", payOnline);
+  update();
+}
+
+function update() {
+  const list = vendor.products.filter(p => cart[p.id] > 0).map(p => ({ ...p, qty: cart[p.id] }));
+  const total = list.reduce((s, p) => s + p.qty * p.price, 0);
+  $("lines").innerHTML = list.length
+    ? list.map(p => `<li><span>${p.qty} × ${p.name}</span><span>${fmt(p.qty * p.price)}</span></li>`).join("")
+    : '<li class="empty">Aucun produit pour le moment.</li>';
+  $("total").textContent = fmt(total);
+  $("barTotal").textContent = fmt(total);
+  $("bar").classList.toggle("on", list.length > 0);
+  $("send").setAttribute("aria-disabled", list.length ? "false" : "true");
+  $("payOnline").disabled = !list.length;
+  const msg = "Bonjour Marché Faso, je voudrais commander chez " + vendor.name + " :\n" +
+    list.map(p => "- " + p.qty + " × " + p.name + " (" + fmt(p.qty * p.price) + ")").join("\n") +
+    "\nTotal : " + fmt(total) +
+    "\nNom : " + ($("name").value.trim() || "(non précisé)") +
+    "\nLivraison : " + ($("place").value.trim() || "(non précisé)") +
+    "\nPaiement : " + $("pay").value;
+  $("send").href = list.length ? "https://wa.me/" + PLATFORM_WHATSAPP + "?text=" + encodeURIComponent(msg) : "#";
+}
+
+async function payOnline() {
+  const btn = $("payOnline");
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Redirection…";
+  try {
+    const res = await fetch("/api/create_payment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        vendor: vendor.slug,
+        items: Object.entries(cart).filter(([, q]) => q > 0).map(([id, q]) => ({ id: +id, qty: q })),
+        name: $("name").value.trim(),
+        place: $("place").value.trim()
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.url) throw new Error(data.error || "Erreur");
+    location.href = data.url;
+  } catch (e) {
+    alert("Paiement impossible : " + e.message);
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+function banner() {
+  const p = new URLSearchParams(location.search).get("paiement");
+  if (p === "ok") return '<p class="join" style="margin:12px 0">Merci ! Votre paiement est en cours de confirmation. Le vendeur vous contactera pour la livraison.</p>';
+  if (p === "annule") return '<p class="card" style="margin:12px 0">Paiement annulé. Vous pouvez recommencer quand vous voulez.</p>';
+  return "";
+}
+
+function syncBar() { $("bar").classList.remove("on"); }
+
+$("goTicket").addEventListener("click", () => {
+  const t = $("ticket");
+  if (t) t.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+function route() {
+  const v = VENDORS.find(x => x.slug === location.hash.slice(1));
+  v ? shop(v) : home();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+fetch("/vendors.json").then(r => r.json()).then(d => { VENDORS = d; route(); })
+  .catch(() => { app.textContent = "Impossible de charger les boutiques."; });
+</script>
+</body>
+</html>
