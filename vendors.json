@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "boutique-test",
+    "name": "Boutique Test",
+    "tagline": "Exemple à remplacer",
+    "city": "Ouagadougou",
+    "icon": "🛍️",
+    "products": [
+      { "id": 1, "name": "Savon", "desc": "Produit d'exemple", "price": 500, "icon": "🧼" }
+    ]
+  }
+]
