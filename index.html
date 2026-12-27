@@ -194,7 +194,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
-fetch("/vendors.json").then(r => r.json()).then(d => { VENDORS = d; route(); })
+fetch("vendors.json").then(r => r.json()).then(d => { VENDORS = d; route(); })
   .catch(() => { app.textContent = "Impossible de charger les boutiques."; });
 </script>
 </body>
