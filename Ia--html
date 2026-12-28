@@ -1,0 +1,19 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<textarea id="t" rows="6" cols="35">je vends du riz. je vends du mil. tu achètes du riz.</textarea><br>
+<input id="m" value="je">
+<button onclick="go()">Continuer</button>
+<p id="r"></p>
+<script>
+function go() {
+  const mots = t.value.toLowerCase().split(/\s+/);
+  let mot = m.value.toLowerCase(), phrase = mot;
+  for (let i = 0; i < 8; i++) {
+    const suite = mots.filter((x, j) => mots[j - 1] === mot);
+    if (!suite.length) break;
+    mot = suite[Math.floor(Math.random() * suite.length)];
+    phrase += " " + mot;
+  }
+  r.textContent = phrase;
+}
+</script>
