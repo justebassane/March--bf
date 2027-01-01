@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JusteShop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#0b0b0c;--surface:#17171a;--ink:#fff;--muted:#b9b9bf;--green:#f5b631;--on-green:#111;--sun:#f5b631;--on-sun:#111;--line:#333;--tile:#222226;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font:800 20px "Bricolage Grotesque",Figtree,sans-serif;text-decoration:none}
+.logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sun);margin-right:8px}
+.hero{padding:24px 0 30px}
+.hero h1{font-size:clamp(34px,8vw,60px);font-weight:800;max-width:15ch}
+.hero p{max-width:46ch;color:var(--muted);font-size:18px;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;background:var(--green);color:var(--on-green)}
+.btn.sun{background:var(--sun);color:var(--on-sun)}
+.btn[aria-disabled="true"]{opacity:.45}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h2{font-size:clamp(26px,5vw,36px);margin-bottom:18px}
+section{padding:24px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.vendor{text-decoration:none}
+.vendor:hover{border-color:var(--green)}
+.tile{height:110px;border-radius:10px;background:var(--tile);display:grid;place-items:center;font-size:48px}
+.photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.card h3{font-size:20px}
+.muted{color:var(--muted);font-size:15px;margin:0}
+.price{font-weight:600;font-size:18px}
+.qty{display:flex;align-items:center;gap:12px;margin-top:auto}
+.qty button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.qty output{min-width:24px;text-align:center;font-weight:600}
+.back{display:inline-block;margin:6px 0 14px;font-weight:600}
+.join{background:var(--green);color:var(--on-green);border-radius:16px;padding:22px}
+.join p{margin:10px 0 16px;max-width:52ch}
+.join .btn{background:var(--sun);color:var(--on-sun)}
+.ticket{background:var(--surface);border:2px dashed var(--green);border-radius:16px;padding:20px;max-width:560px}
+.ticket ul{list-style:none;margin:0 0 12px;padding:0}
+.ticket li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ticket .empty{color:var(--muted);border:0}
+.total{display:flex;justify-content:space-between;font:800 24px "Bricolage Grotesque",Figtree,sans-serif;margin:8px 0 16px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,select{width:100%;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px Figtree,sans-serif}
+.ticket .btn{width:100%;margin-top:18px}
+footer{padding:24px 0 90px;color:var(--muted);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);display:none;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+.bar.on{display:flex}
+.bar b{font-size:18px}
+
+/* Habillage */
+.hero{background:linear-gradient(135deg,#0b6b45,#12925c);color:#fff;border-radius:22px;padding:32px 22px!important;margin:8px 0;box-shadow:0 12px 30px rgba(11,107,69,.25)}
+.hero p,.hero h1{color:#fff}
+.hero .btn{background:#fff;color:#0b6b45}
+.top{border-bottom:4px solid;border-image:linear-gradient(90deg,#d62828 50%,#0b8a4b 50%) 1}
+h2::after{content:"";display:block;width:48px;height:4px;border-radius:4px;background:var(--sun);margin-top:6px}
+.card{box-shadow:0 6px 18px rgba(0,0,0,.08);border-radius:18px;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:active{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.14)}
+.btn{border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.15);margin:4px 0}
+.btn:active{transform:scale(.97)}
+.price{color:var(--green)}
+#account,.join{border:1px solid rgba(128,128,128,.25);border-radius:20px;padding:20px;margin:18px 0}
+#account input,#account select{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;margin-top:6px;border-radius:12px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font:inherit}
+#account select option{color:#000}
+footer{text-align:center;padding:24px 0}
+@media (prefers-reduced-motion:reduce){.card,.btn{transition:none;transform:none!important}}
+
+/* Thème noir et or */
+.card{background:var(--surface);border:1px solid #2c2c30}
+.top{border-image:none;border-bottom:1px solid #333}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:26px;line-height:1.1}
+.logo b{color:#f5b631}
+.logo small{display:block;font:italic 400 12px Figtree,sans-serif}
+.menu{display:flex;gap:18px;overflow-x:auto;padding:10px 0}
+.menu button,.menu a{background:none;border:0;padding:8px 0;color:#fff;font:600 15px Figtree,sans-serif;text-decoration:none;white-space:nowrap}
+.menu button:first-child{color:#f5b631;border-bottom:3px solid #f5b631}
+.hero{background:radial-gradient(circle at 90% 15%,rgba(245,182,49,.45),transparent 55%),#000;border:1px solid #3a2f14;box-shadow:0 12px 30px rgba(245,182,49,.15)}
+.hero h1 em{display:block;color:#f5b631}
+.hero .btn{background:#f5b631;color:#111}
+.trust{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trust li{background:#141416;border:1px solid #2c2c30;border-radius:14px;padding:12px;font-size:13px;color:#b9b9bf}
+.trust b{display:block;color:#fff;font-size:15px}
+h2{text-align:center}
+h2::after{margin:6px auto 0}
+.join{background:var(--surface);color:#fff}
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px;border:2px solid var(--sun);border-radius:14px;cursor:pointer}
+.ticket .agree input{width:26px;height:26px;min-height:0;flex:none;margin:0;accent-color:#f5b631}
+.btn[aria-disabled="true"]{opacity:.45}
+.search{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;margin:6px 0;border-radius:12px;border:1px solid #555;background:#141416;color:#fff;font:inherit}
+#to{width:100%;min-height:44px;background:#141416;color:#fff}
+.bubble{background:#222226;border-radius:14px;padding:10px 14px;margin:8px 40px 8px 0;overflow-wrap:anywhere}
+.bubble.me{background:#3a2f14;margin:8px 0 8px 40px}
+.notif{position:fixed;z-index:50;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);background:#f5b631;color:#111;font-weight:700;text-align:center;padding:14px;border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.notif[hidden]{display:none}
+.top{display:flex;justify-content:space-between;align-items:center}
+.loupe{font-size:24px;text-decoration:none;padding:10px}
+.menu button:first-child{color:#fff;border-bottom:3px solid transparent}
+.menu button{border-bottom:3px solid transparent}
+[data-view=home] .menu [data-go=top],[data-view=boutiques] .menu [data-go=shops],[data-view=compte] .menu [data-go=account]{color:#f5b631;border-bottom-color:#f5b631}
+[data-view=home] :is(#account,#chat),
+[data-view=home] #shops .vendor:nth-child(n+5),
+[data-view=boutiques] :is(#app>:not(#shops),#account,#chat,#share),
+[data-view=compte] :is(#app,#chat,#share),
+[data-view=recherche] :is(#app>:not(#searchbox),#account,#chat,#share),
+body:not([data-view=shop]) #extra,
+[data-view=shop] :is(#account,#share){display:none!important}
+.soldout{color:#ff6b6b;font-weight:700}
+#loc{width:100%;height:auto;white-space:normal}
+.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--sun);display:block;margin:8px auto}
+#install{width:100%}
+#install[hidden]{display:none}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+.thumbs button{padding:0;border:1px solid #444;border-radius:8px;background:none;flex:none}
+.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;display:block}
+.btn.danger{background:#d62828;color:#fff;display:flex;width:100%;margin-top:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tabs button{min-height:64px;border-radius:16px;border:2px solid #444;background:#17171a;color:#fff;font:700 16px Figtree,sans-serif}
+.tabs button.on{background:#f5b631;border-color:#f5b631;color:#111}
+.panel{border:2px solid var(--sun);border-radius:18px;padding:14px;margin:10px 0;background:#121214}
+.panel[hidden]{display:none}
+body:not([data-view=favoris]) #favoris,
+[data-view=favoris] :is(#app,#account,#chat,#share,#extra){display:none!important}
+.mini{background:none;border:1px solid #555;border-radius:999px;color:#fff;padding:8px 12px;font:inherit}
+.promo{background:#d62828;color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.cats button{white-space:nowrap;border:1px solid var(--sun);background:none;color:#fff;border-radius:999px;padding:10px 16px;font:inherit}
+body:not([data-view=regles]) #regles,
+[data-view=regles] :is(#app,#account,#chat,#share){display:none!important}
+.rules-top{display:block;border:2px solid var(--sun);border-radius:14px;padding:12px 14px;margin:8px 0;color:#fff;text-decoration:none;background:#1d1a10}
+.rules-top b{display:block;color:#f5b631}
+body:not([data-view=home]) .rules-top{display:none}
+[data-view=regles] .menu a[href="#regles"]{color:#f5b631}
+#amsg:not(:empty){position:fixed;z-index:60;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);background:#fff;color:#111;font-weight:700;padding:14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* Image de fond */
+html{background:#0b0b0c}
+body{background:transparent!important}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.25)),url(fond.webp) 78% center/cover no-repeat}
+.hero{background:linear-gradient(180deg,rgba(0,0,0,.7) 45%,rgba(0,0,0,0)),url(fond.webp) 80% bottom/auto 100% no-repeat;min-height:470px;box-sizing:border-box}
+.panel,#account,.join,#regles,#favoris,#extra,#chat{background-color:rgba(12,12,14,.92)}
+.off{display:none!important}
+.tile-btn{display:block;border:2px dashed var(--sun);border-radius:18px;padding:26px 12px;margin:10px 0;text-align:center;font-weight:700;cursor:pointer}
+#payinfo{white-space:pre-line}
+/* Thème néon violet et rouge */
+:root{--sun:#ff8a00;--green:#a855f7;--on-green:#fff}
+html{background:#12061f}
+body::after{background:radial-gradient(circle at 0 0,rgba(255,30,60,.55),transparent 45%),radial-gradient(circle at 100% 35%,rgba(128,40,255,.6),transparent 55%),radial-gradient(circle at 0 100%,rgba(255,30,60,.4),transparent 45%),#12061f}
+.logo b{color:#a855f7}.logo path:first-child{fill:#ff8a00}.logo path+path{stroke:#a855f7}
+.hero{background:linear-gradient(160deg,#2a0b4a,#14061f 60%,#3a0712);border:2px solid #a855f7;text-align:center;min-height:0;box-shadow:0 0 28px rgba(168,85,247,.55)}
+.hero h1 em{color:#ff8a00}
+.hero .btn,.btn{background:linear-gradient(90deg,#6d1fd1,#a855f7);color:#fff}
+.btn.sun{background:#ff8a00;color:#14061f}.btn.danger{background:#d62828}
+.banner{display:block;width:calc(100% + 44px);margin:18px -22px -32px;border-radius:0 0 20px 20px}
+.card,.trust li{background:rgba(30,10,50,.92);border-color:#6d2fb5}
+.price,.trust b{color:#ff9f2e}
+.tabs button.on{background:#8b2ce0;border-color:#a855f7;color:#fff}
+body:not([data-view=guide]) #guide,body:not([data-view=confidentialite]) #confidentialite,
+[data-view=guide] :is(#app,#account,#chat,#share,#extra),[data-view=confidentialite] :is(#app,#account,#chat,#share,#extra){display:none!important}
+.notif.sale{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);background:#22c55e}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="Achetez chez des vendeurs du Burkina Faso et commandez sur WhatsApp. Créez votre boutique gratuitement, avec 1 % de frais sur les commandes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://justebassane.github.io/March--bf/">
+<meta property="og:title" content="JusteShop · Achetez mieux, vivez mieux">
+<meta property="og:description" content="Achetez chez des vendeurs du Burkina Faso et commandez sur WhatsApp. Créez votre boutique gratuitement, avec 1 % de frais sur les commandes.">
+<meta property="og:image" content="https://justebassane.github.io/March--bf/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 14H5z" fill="#f5b631"/><path d="M8 10V6a4 4 0 0 1 8 0v4" fill="none" stroke="#f5b631" stroke-width="2"/></svg><span>Juste<b>Shop</b><small>Achetez mieux, vivez mieux</small></span></a><a class="loupe" href="#recherche" aria-label="Rechercher">🔍</a></header>
+  <nav class="menu"><button type="button" data-go="top">Accueil</button><button type="button" data-go="shops">Boutiques</button><button type="button" data-go="account">Mon compte</button><a href="#favoris">❤️ Favoris</a><a href="#guide">❓ Aide</a><a href="#regles">📜 Règles</a><button type="button" id="maj">🔄 Mettre à jour</button><a href="https://wa.me/22646764906" target="_blank" rel="noopener">Contact</a></nav>
+  <button type="button" class="btn sun" id="install" hidden>📲 Installer l’application</button>
+  <a class="rules-top" href="#regles"><b>📜 À lire avant d’acheter ou de vendre</b><span>Ne donnez jamais votre code secret. Frais de service : 1 %. Voir les règles ›</span></a>
+  <main id="app"></main>
+  <section id="extra"></section>
+  <section id="chat"></section>
+  <section id="favoris"><h2>❤️ Mes favoris</h2><div id="favlist"></div></section>
+  <section id="guide" class="join page"><h2>Comment ça marche</h2>
+    <h3>🛒 Acheter</h3><p>1️⃣ Choisissez une boutique<br>2️⃣ Ajoutez des articles avec +<br>3️⃣ Cochez les frais, ajoutez votre position<br>4️⃣ Envoyez la commande sur WhatsApp<br>5️⃣ Partagez votre reçu</p>
+    <h3>🏪 Vendre</h3><p>1️⃣ Mon compte → Je veux vendre<br>2️⃣ Créez votre boutique<br>3️⃣ ➕ Ajoutez vos produits avec photos et prix<br>4️⃣ 💳 Enregistrez vos numéros<br>5️⃣ 🧾 Suivez vos commandes</p></section>
+  <section id="confidentialite" class="join page"><h2>Confidentialité</h2><p>JusteShop est géré par Juste C. Bassané. Contact : +226 46 76 49 06.</p><p>Nous enregistrons : votre e-mail, les boutiques et produits publiés, les commandes (nom, quartier, position si vous l’ajoutez), les messages, avis et signalements. Ils servent à faire fonctionner le site. Les boutiques, produits et avis sont publics. Les données sont hébergées par Supabase et le site par GitHub.</p><p>Vous pouvez supprimer votre compte dans Mon compte → Réglages. Les lignes de commandes sont gardées sans vos informations, pour le calcul des frais. Les messages WhatsApp déjà envoyés restent dans WhatsApp.</p></section>
+  <section id="account"></section>
+  <section id="regles"><h2>Nos règles</h2>
+    <h3>Commande et livraison</h3><p>Chaque vendeur gère ses produits et sa livraison. Avant de payer, demandez-lui le prix et le délai de livraison.</p>
+    <h3>Paiement</h3><p>Vous payez le vendeur par Orange Money, Moov Money ou à la livraison. Vérifiez le numéro avant d’envoyer. Ne donnez jamais votre code secret.</p>
+    <h3>Frais de service</h3><p>1 % du prix des articles, ajouté au total et arrondi au franc supérieur. La livraison n’est pas comptée. Exemple : 7 500 FCFA d’articles donnent 75 FCFA de frais. Avec Orange ou Moov Money, l’acheteur les envoie à JusteShop ; à la livraison, le vendeur les encaisse puis les reverse.</p>
+    <h3>Badge ✅ Vérifiée</h3><p>JusteShop l’attribue à une boutique après contrôle. Ce n’est pas une garantie sur chaque produit : vérifiez toujours avant de payer. Une boutique sans badge n’est pas forcément frauduleuse.</p>
+    <h3>Problème ou remboursement</h3><p>Vérifiez le produit à la réception. En cas de problème, contactez vite le vendeur, puis JusteShop au +226 46 76 49 06. JusteShop ne garde pas l’argent des ventes.</p>
+    <h3>Vendeurs</h3><p>Produits vrais, légaux et bien décrits, avec vos propres photos. Les imitations de marques sont interdites. Une boutique trompeuse peut être supprimée.</p>
+    <h3>Vos informations</h3><p>Le nom, la ville, les numéros d’une boutique et ses produits sont publics. Les commandes et messages sont enregistrés. Votre position n’est ajoutée à une commande que si vous touchez le bouton et l’autorisez. Pour supprimer votre compte, écrivez-nous.</p>
+  </section>
+  <section id="share">
+    <h2>Partager</h2>
+    <p><button class="btn" id="shareWa" type="button">Partager sur WhatsApp</button></p>
+    <p><button class="btn sun" id="shareIg" type="button">Partager sur Instagram</button></p>
+    <p class="muted" id="shareInfo" role="status" style="overflow-wrap:anywhere;user-select:text"></p>
+  </section>
+  <footer><a href="#regles" style="color:var(--sun)">Règles du site</a> · <a href="#confidentialite" style="color:var(--sun)">Confidentialité</a><br>© JusteShop · Burkina Faso</footer>
+</div>
+<div class="bar" id="bar"><b id="barTotal"></b><button class="btn" id="goTicket" type="button">Voir ma commande</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ✏️ MODIFIEZ ICI : votre contact et la liste des vendeurs.
+// Pour ajouter un vendeur, copiez un bloc { ... } et changez ses informations.
+// Le « slug » (lettres, chiffres, tirets) devient le lien : #awa-karite
+const PLATFORM_WHATSAPP = "22646764906";
+let gps = ""; // position de l’acheteur, seulement s’il l’autorise
+const PHOTO_OK = /^(data:image\/jpeg;base64,[A-Za-z0-9+\/=]+|https:\/\/taqqmpwtzywbylazmnhu\.supabase\.co\/storage\/v1\/object\/public\/photos\/[\w\/.-]+)$/;
+let promo = { shop: "", pct: 0 };
+const CATS = ["Téléphones", "Habits", "Alimentation", "Beauté", "Maison", "Autres"];
+const options = sel => CATS.map(c => `<option ${c === sel ? "selected" : ""}>${c}</option>`).join("");
+const VENDORS = [
+];
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("fr-FR") + " FCFA";
+const app = $("app");
+let vendor = null, cart = {};
+
+function home() {
+  vendor = null; cart = {}; syncBar();
+  document.title = "JusteShop";
+  app.innerHTML = `
+    <div class="hero"><h1>Achetez mieux, <em>vivez mieux</em></h1>
+    <p>Des vendeurs du Burkina Faso, des prix en FCFA et une commande simple sur WhatsApp.</p>
+    <button class="btn" type="button" data-go="shops">🛒 Acheter maintenant ›</button><img class="banner" src="banniere-neon.webp" alt=""></div>
+    <ul class="trust"><li>🛡️<b>Paiement</b>Orange, Moov ou espèces</li><li>💬<b>Commande</b>par WhatsApp</li><li>🏪<b>Vendeurs</b>du Faso</li><li>🏷️<b>Prix</b>en FCFA</li></ul>
+    <section id="searchbox"><h2>Recherche</h2><input id="q" class="search" type="search" placeholder="🔍 Rechercher un produit" aria-label="Rechercher un produit"><div id="results"></div></section>
+    <section id="shops"><h2>Nos boutiques</h2><div class="cats">${CATS.map(c => `<button type="button" data-cat="${c}">${c}</button>`).join("")}</div><div id="catres"></div><div class="grid">` +
+    VENDORS.map(v => `<a class="card vendor" ${v.direct ? `href="https://wa.me/${v.whatsapp}" target="_blank" rel="noopener"` : `href="#${v.slug}"`}>${v.avatar || v.photo ? `<img loading="lazy" decoding="async" class="photo" src="${v.avatar || v.photo}" alt="${v.name}">` : `<div class="tile" aria-hidden="true">${v.icon}</div>`}
+      <h3>${v.name}</h3><p class="muted">${v.tagline}</p><p class="muted">${v.city}</p></a>`).join("") +
+    `</div></section>
+    <section><div class="join"><h2>Vous vendez ? Ouvrez votre boutique.</h2>
+    <p>Votre boutique en ligne avec votre propre lien, des commandes qui arrivent sur votre WhatsApp. La plateforme prélève 1 % de commission sur chaque vente.</p>
+    <a class="btn" href="https://wa.me/${PLATFORM_WHATSAPP}?text=${encodeURIComponent("Bonjour, je voudrais ouvrir ma boutique sur JusteShop.")}" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a></div></section>`;
+}
+
+function shop(v) {
+  vendor = v; cart = {};
+  document.title = v.name + " · JusteShop";
+  app.innerHTML = `
+    <a class="back" href="#">← Toutes les boutiques</a>
+    <div class="hero" style="padding-top:0"><h1>${v.name}</h1>${v.avatar ? `<img loading="lazy" decoding="async" class="avatar" src="${v.avatar}" alt="Photo de ${v.name}">` : ""}<p>${v.tagline} · ${v.city}</p>
+    <p><a class="btn" href="https://wa.me/${v.whatsapp}" target="_blank" rel="noopener">Contacter ${v.name}</a></p></div>
+    <section><div class="grid" id="grid">` +
+    v.products.map(p => `<article class="card">${p.photo || (v.products.length === 1 && v.photo) ? `<img loading="lazy" decoding="async" class="photo" src="${p.photo || v.photo}" alt="${p.name}">` : `<div class="tile" aria-hidden="true">${p.icon}</div>`}
+      <h3>${p.name}</h3><p class="muted">${p.desc}</p>${p.extra && p.extra.length ? `<div class="thumbs">${[p.photo, ...p.extra].filter(Boolean).map((x, i) => `<button type="button" data-thumb aria-label="Photo ${i + 1}"><img loading="lazy" src="${x}" alt=""></button>`).join("")}</div>` : ""}<div class="price">${p.old > p.price ? `<s class="muted">${fmt(p.old)}</s> ` : ""}${fmt(p.price)}${p.old > p.price ? ` <span class="promo">Promo</span>` : ""}</div><p id="prod-${p.id}"><button type="button" class="mini" data-fav="${v.slug}:${p.id}">${favs().includes(v.slug + ":" + p.id) ? "❤️ Favori" : "🤍 Favori"}</button> <button type="button" class="mini" data-share="${v.slug}:${p.id}">📤 Partager</button></p>${p.stock == null ? "" : p.stock > 0 ? `<p class="muted">Reste : ${p.stock}</p>` : `<p class="soldout">Épuisé</p>`}
+      <div class="qty"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Retirer ${p.name}">−</button>
+      <output id="q${p.id}">0</output>
+      <button type="button" data-id="${p.id}" data-d="1" ${p.stock === 0 ? "disabled" : ""} aria-label="Ajouter ${p.name}">+</button></div></article>`).join("") +
+    `</div></section>
+    <section><h2>Ma commande</h2><div class="ticket" id="ticket">
+      <ul id="lines"></ul>
+      <div class="total"><span>Total</span><span id="total">0 FCFA</span></div>
+      <label for="name">Votre nom</label><input id="name" autocomplete="name" placeholder="Ex. Awa Ouédraogo">
+      <label for="place">Quartier de livraison</label><input id="place" placeholder="Ex. Ouaga 2000">
+      <label for="pay">Paiement</label>
+      <select id="pay"><option>Orange Money</option><option>Moov Money</option><option>Espèces à la livraison</option></select>
+      <p><button type="button" class="btn sun" id="loc">📍 Ajouter ma position pour la livraison</button></p>
+      <p class="muted" id="locinfo" role="status"></p>
+      <p ${v.zones && v.zones.length ? "" : "hidden"}><label for="zone">Livraison</label><br><select id="zone" class="search"><option value="0">Choisir mon quartier</option>${(v.zones || []).map(z => `<option value="${z[1]}">${z[0]} : ${fmt(z[1])}</option>`).join("")}</select></p>
+      <input id="promo" class="search" maxlength="15" placeholder="Code promo" aria-label="Code promo"><button type="button" class="mini" id="applypromo">Appliquer le code</button><p class="muted" id="promoinfo" role="status"></p>
+      <p class="muted" id="payinfo"></p>
+      <div id="copies"></div>
+      <label for="ref">ID de transaction reçu par SMS (après paiement)</label><input id="ref" maxlength="40" placeholder="Facultatif">
+      <label class="agree" for="agree"><input type="checkbox" id="agree"><span>J'accepte les <b>frais de service de 1 %</b> ajoutés au prix : <b id="fee">0 FCFA</b></span></label>
+      <a class="btn sun" id="send" aria-disabled="true" href="#" target="_blank" rel="noopener">Envoyer ma commande sur WhatsApp</a>
+    </div></section>`;
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest("button[data-id]");
+    if (!b) return;
+    const id = +b.dataset.id;
+    const max = v.products.find(p => p.id === id).stock ?? Infinity;
+    cart[id] = Math.min(max, Math.max(0, (cart[id] || 0) + +b.dataset.d));
+    $("q" + id).textContent = cart[id];
+    update();
+  });
+  ["name", "place", "pay", "agree", "ref", "zone"].forEach(id => $(id).addEventListener("input", update));
+  $("send").addEventListener("click", e => { if ($("send").getAttribute("aria-disabled") === "true") e.preventDefault(); });
+  update();
+}
+
+function update() {
+  const list = vendor.products.filter(p => cart[p.id] > 0).map(p => ({ ...p, qty: cart[p.id] }));
+  const gross = list.reduce((s, p) => s + p.qty * p.price, 0);
+  const off = promo.shop === vendor.slug ? Math.floor(gross * promo.pct / 100) : 0;
+  const sub = gross - off;
+  const fee = Math.ceil(sub / 100); // commission de 1 %, arrondie au franc supérieur
+  const delivery = Number($("zone") && $("zone").value) || 0;
+  const total = sub + fee + delivery;
+  const ready = list.length > 0 && $("agree").checked && !vendor.closed && list.every(choiceOk);
+  $("fee").textContent = fmt(fee);
+  $("send").dataset.sub = sub;
+  $("send").dataset.items = JSON.stringify(list.map(p => ({ id: p.id, q: p.qty })));
+  $("send").target = "_blank";
+  $("lines").innerHTML = list.length
+    ? list.map(p => `<li><span>${p.qty} × ${p.name}</span><span>${fmt(p.qty * p.price)}</span></li>`).join("") + `<li><span>Frais de service (1 %)</span><span>${fmt(fee)}</span></li>`
+    : '<li class="empty">Aucun produit pour le moment.</li>';
+  $("total").textContent = fmt(total);
+  $("barTotal").textContent = fmt(total);
+  $("bar").classList.toggle("on", list.length > 0);
+  $("send").setAttribute("aria-disabled", ready ? "false" : "true");
+  const way = $("pay").value, num = way === "Orange Money" ? vendor.om : way === "Moov Money" ? vendor.moov : "";
+  const msg = "Bonjour JusteShop, je voudrais commander chez " + vendor.name + " :\n" +
+    list.map(p => "- " + p.qty + " × " + p.name + choiceText(p) + " (" + fmt(p.qty * p.price) + ")").join("\n") +
+    (off ? "\nCode promo -" + promo.pct + " % : -" + fmt(off) : "") + "\nFrais de service (1 %) : " + fmt(fee) + (way === "Espèces à la livraison" ? " (payés au vendeur, qui les reverse au 46764906)" : " (envoyés à part au 46764906, à vérifier)") +
+    (delivery ? "\nLivraison : " + fmt(delivery) : "") + "\nTotal : " + fmt(total) +
+    "\nNom : " + ($("name").value.trim() || "(non précisé)") +
+    "\nLivraison : " + ($("place").value.trim() || "(non précisé)") +
+    "\nPaiement : " + $("pay").value + ($("ref").value.trim() ? "\nID transaction : " + $("ref").value.trim() + " (à vérifier)" : "") + (gps ? "\nMa position : " + gps : "");
+  $("payinfo").textContent = way === "Espèces à la livraison" ? "Vous payez à la réception. Le vendeur confirme d'abord la commande."
+    : "2 envois, puis touchez Envoyer :\n1️⃣ Vendeur : " + fmt(sub + delivery) + (num ? " au " + num + " (" + way + ")" : " (il vous donnera son numéro " + way + " sur WhatsApp)") + "\n2️⃣ Frais JusteShop : " + fmt(fee) + " au 46764906 (Orange Money).";
+  const copy = (label, v) => `<button type="button" class="btn" data-copy="${v}">📋 ${label} : ${v}</button> `;
+  $("copies").innerHTML = way === "Espèces à la livraison" || !list.length ? ""
+    : (num ? copy("N° vendeur", num) + copy("Montant vendeur", sub + delivery) : "") + copy("N° JusteShop", "46764906") + copy("Frais", fee);
+  $("send").href = ready ? "https://wa.me/" + vendor.whatsapp + "?text=" + encodeURIComponent(msg) : "#";
+}
+
+function syncBar() { $("bar").classList.remove("on"); }
+
+$("goTicket").addEventListener("click", () => {
+  const t = $("ticket");
+  if (t) t.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+function route() {
+  const v = VENDORS.find(x => !x.direct && x.slug === location.hash.slice(1));
+  v ? shop(v) : home();
+  window.scrollTo(0, 0);
+}
+// Adresse publique partagée avec les clients
+const SITE_URL = "https://justebassane.github.io/March--bf/";
+const SHARE_TEXT = "Découvrez JusteShop, achetez local et commandez sur WhatsApp : " + SITE_URL;
+$("shareWa").addEventListener("click", () => window.open("https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT), "_blank", "noopener"));
+// Instagram n'a pas de lien de partage : menu du téléphone, sinon copie du texte
+$("shareIg").addEventListener("click", async () => {
+  try {
+    if (navigator.share) { await navigator.share({ text: SHARE_TEXT }); return; }
+  } catch (e) { if (e.name === "AbortError") return; }
+  try {
+    await navigator.clipboard.writeText(SHARE_TEXT);
+    $("shareInfo").textContent = "Texte copié. Ouvrez Instagram et collez-le.";
+  } catch (e) {
+    $("shareInfo").textContent = "Copiez ce texte puis collez-le dans Instagram : " + SHARE_TEXT;
+  }
+});
+
+window.addEventListener("hashchange", route);
+route();
+// Comptes et boutiques (Supabase). La clé publishable peut être publique.
+const db = window.supabase && window.supabase.createClient("https://taqqmpwtzywbylazmnhu.supabase.co", "sb_publishable_ilixcLsPmY3H139nfj1ivQ_EFLVEyc9");
+const FIXED = VENDORS.length;
+const clean = s => String(s).replace(/[<>"]/g, "").replace(/&/g, "et");
+const val = id => $(id).value.trim();
+const field = (id, label, type = "text") => `<p><label for="${id}">${label}</label><br><input id="${id}" type="${type}"></p>`;
+const btn = (id, label) => `<button class="btn" type="button" id="${id}">${label}</button> `;
+const say = m => { $("amsg").textContent = m; };
+
+// Réduit la photo sur le téléphone avant l'envoi (carré de 400 px)
+async function shrink(file) {
+  const img = await createImageBitmap(file);
+  const s = Math.min(img.width, img.height);
+  const c = document.createElement("canvas");
+  c.width = c.height = 400;
+  c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 400, 400);
+  const data = c.toDataURL("image/jpeg", 0.7);
+  try {
+    const { data: { session } } = await db.auth.getSession();
+    const path = session.user.id + "/" + crypto.randomUUID() + ".jpg";
+    const { error } = await db.storage.from("photos").upload(path, await (await fetch(data)).blob(), { contentType: "image/jpeg", cacheControl: "31536000" });
+    if (!error) return db.storage.from("photos").getPublicUrl(path).data.publicUrl;
+  } catch (e) {}
+  return data; // secours : photo gardée dans la base
+}
+
+async function load() {
+  let { data, error } = await db.from("shops").select("*, products(*)");
+  try {
+    if (error) data = JSON.parse(localStorage.getItem("boutiques"));
+    else localStorage.setItem("boutiques", JSON.stringify(data));
+  } catch (e) {}
+  if (!data) return;
+  VENDORS.length = FIXED;
+  data.forEach(s => VENDORS.push({ slug: s.owner, icon: "🛍️", name: clean(s.name), city: clean(s.city), tagline: "Boutique en ligne", whatsapp: s.whatsapp, avatar: PHOTO_OK.test(s.avatar || "") ? s.avatar : "", om: /^\d{8}$/.test(s.om) ? s.om : "", moov: /^\d{8}$/.test(s.moov) ? s.moov : "",
+    products: s.products.map(p => ({ id: p.id, icon: "🛍️", name: clean(p.name), desc: "", price: p.price, extra: (p.extra || []).filter(x => PHOTO_OK.test(x)), old: p.old_price, sizes: clean(p.sizes || ""), colors: clean(p.colors || ""), total: p.qty_total, stock: p.stock, category: CATS.includes(p.category) ? p.category : "Autres", photo: PHOTO_OK.test(p.photo || "") ? p.photo : "" })) }));
+  const [ok, rv] = await Promise.all([db.from("verified").select("shop"), db.from("reviews").select("shop, stars")]);
+  VENDORS.slice(FIXED).forEach(v => {
+    const s = data.find(x => x.owner === v.slug), n = (rv.data || []).filter(r => r.shop === v.slug);
+    v.zonesText = clean(s.zones || "");
+    v.closed = !!s.closed;
+    if (v.closed) v.tagline = "🔒 Fermée · " + v.tagline;
+    v.zones = v.zonesText.split(",").map(z => z.split(":")).filter(z => z.length === 2 && z[0].trim() && /^\s*\d+\s*$/.test(z[1])).map(z => [z[0].trim(), Number(z[1])]);
+    v.tagline = ((ok.data || []).some(x => x.shop === v.slug) ? "✅ Vérifiée · " : "") + (n.length ? "★ " + (n.reduce((a, r) => a + r.stars, 0) / n.length).toFixed(1) + " (" + n.length + ") · " : "") + v.tagline; const p = v.products.find(x => x.photo); if (p) v.photo = p.photo; });
+}
+
+async function account(goShop) {
+  const { data: { session } } = await db.auth.getSession();
+  const user = session && session.user;
+  const mine = user && VENDORS.find(v => v.slug === user.id);
+  let h = "<h2>Mon compte</h2>";
+  if (!user) h += `<p><label for="role">Je suis</label><br><select id="role"><option value="buyer">Acheteur</option><option value="seller">Vendeur</option></select></p>`
+    + field("mail", "E-mail", "email") + field("pw", "Mot de passe (6 caractères minimum)", "password") + btn("up", "Créer mon compte") + btn("in", "Me connecter") + `<p><a href="https://wa.me/22646764906?text=${encodeURIComponent("Bonjour JusteShop, j'ai oublié mon mot de passe. Mon e-mail : ")}" target="_blank" rel="noopener" style="color:var(--sun)">Aide par WhatsApp</a></p><p><button type="button" class="btn" id="reset">Recevoir un e-mail de récupération</button></p>`;
+  else {
+    if (mine) h += `<p><a class="btn" href="#${user.id}">Voir ma boutique</a></p><p class="agree"><span>Paiement mobile : le client envoie les <b>frais de 1 %</b> directement à JusteShop. Paiement à la livraison : vous les encaissez, puis les envoyez au <b>46764906</b> (Orange Money).</span></p><h3>Ajouter un produit</h3>` + `<h3>Mon profil</h3>${mine.avatar ? `<img loading="lazy" decoding="async" class="avatar" src="${mine.avatar}" alt="Ma photo">` : ""}<p><label for="av">Photo de profil</label><br><input id="av" type="file" accept="image/*"></p>` + field("en", "Nom de la boutique") + field("ec", "Ville") + field("ez", "Frais de livraison (ex. Pissy:1000, Ouaga 2000:1500)") + btn("saveprof", "Enregistrer mon profil")
+      + "<h3>Paiement</h3>" + field("om", "Mon numéro Orange Money (8 chiffres)", "tel") + field("mv", "Mon numéro Moov Money (8 chiffres)", "tel") + btn("savepay", "Enregistrer mes numéros")
+      + `<h3>Mes commandes</h3><div id="orders"></div>` + "<h3>Nouveau produit</h3>" + field("pn", "Nom du produit") + field("pp", "Prix en FCFA", "number") + `<p><label for="pc">Catégorie</label><br><select id="pc">${options("Autres")}</select></p>` + field("ps", "Quantité disponible", "number") + field("vs", "Tailles (facultatif, ex. S,M,L)") + field("vc", "Couleurs (facultatif, ex. Noir,Rouge)") + `<p><label for="pf">Photos du produit (jusqu’à 4)</label><br><input id="pf" type="file" accept="image/*" multiple></p>` + btn("addp", "Publier")
+      + "<h3>Mes produits</h3>" + (mine.products.length ? "" : "<p>Aucun produit pour l’instant.</p>") + mine.products.map(p => `<div class="bubble"><b>${p.name}</b> · ${fmt(p.price)} ${p.stock === 0 ? '<span class="soldout">Épuisé</span>' : ""}<p><label for="t${p.id}">Quantité totale</label><input id="t${p.id}" type="number" min="0" value="${p.total ?? ""}"><label for="s${p.id}">Quantité restante</label><input id="s${p.id}" type="number" min="0" value="${p.stock ?? ""}"></p><p><label for="x${p.id}">Prix en FCFA</label><input id="x${p.id}" type="number" min="1" value="${p.price}"><label for="o${p.id}">Ancien prix barré (promo, facultatif)</label><input id="o${p.id}" type="number" min="1" value="${p.old ?? ""}"><button type="button" class="btn" data-price="${p.id}">Changer le prix</button></p><p><label for="m${p.id}">Remplacer les photos (jusqu’à 4)</label><br><input id="m${p.id}" data-photos="${p.id}" type="file" accept="image/*" multiple></p><p><input id="ts${p.id}" value="${p.sizes || ""}" placeholder="Tailles (S,M,L)" aria-label="Tailles"><input id="tc${p.id}" value="${p.colors || ""}" placeholder="Couleurs" aria-label="Couleurs"><button type="button" class="btn" data-var="${p.id}">Enregistrer tailles et couleurs</button></p><select data-setcat="${p.id}" aria-label="Catégorie">${options(p.category)}</select><button type="button" class="btn" data-stock="${p.id}">Enregistrer le stock</button> <button type="button" class="btn danger" data-del="${p.id}">🗑️ Supprimer ce produit</button></div>`).join("");
+    else if (user.user_metadata.role === "seller") h += "<h3>Créer ma boutique</h3>" + field("sn", "Nom de la boutique") + field("sc", "Ville") + field("sw", "Numéro WhatsApp (8 chiffres)", "tel") + btn("mk", "Créer ma boutique");
+    else h += "<p>Vous êtes connecté comme acheteur.</p>";
+    h += "<h3>Changer mon mot de passe</h3>" + field("npw", "Nouveau mot de passe (6 caractères minimum)", "password") + btn("chpw", "Changer");
+    h += "<p>" + btn("push", "🔔 Activer les notifications") + btn("out", "Me déconnecter") + "</p>";
+  }
+  $("account").innerHTML = h + '<p class="muted" id="amsg" role="status"></p>';
+  if (mine) organise();
+  simplify();
+  more(user, mine);
+  if (mine) closeSwitch(mine);
+  if (mine) tools(user.id);
+  if (mine) showOrders(user.id);
+  if (user) showBuys(user.id);
+  if (mine) db.from("suspended").select("shop").eq("shop", user.id).then(({ data }) => { if (data && data.length) say("⛔ Votre boutique est suspendue : les clients ne la voient plus. Contactez JusteShop au 46 76 49 06."); });
+  if (goShop && mine) location.hash = user.id;
+
+  if (mine) { if ($("en")) { $("en").value = mine.name; $("ec").value = mine.city; $("ez").value = mine.zonesText || ""; } if ($("om")) { $("om").value = mine.om || ""; $("mv").value = mine.moov || ""; } }
+  const done = async (error, go) => {
+    if (error) return say("Erreur : " + error.message);
+    await load(); await account(go); route(); chat();
+  };
+  const on = (id, fn) => { if ($(id)) $(id).onclick = fn; };
+  on("up", async () => {
+    const { data, error } = await db.auth.signUp({ email: val("mail"), password: $("pw").value, options: { data: { role: $("role").value } } });
+    if (!error && !data.session) return say("Vérifiez votre e-mail pour confirmer le compte.");
+    done(error);
+  });
+  on("in", async () => done((await db.auth.signInWithPassword({ email: val("mail"), password: $("pw").value })).error, true));
+  on("push", enablePush);
+  on("chpw", async () => {
+    const { error } = await db.auth.updateUser({ password: $("npw").value });
+    say(error ? "Erreur : " + error.message : "✅ Mot de passe changé.");
+    if (!error) $("npw").value = "";
+  });
+  on("reset", async () => {
+    if (!val("mail")) return say("Écrivez d’abord votre e-mail.");
+    const { error } = await db.auth.resetPasswordForEmail(val("mail"), { redirectTo: SITE_URL });
+    say(error ? "Envoi impossible. Utilisez l’aide par WhatsApp." : "Si ce compte existe, un e-mail a été envoyé. Regardez aussi les spams.");
+  });
+  on("out", async () => {
+    try { const r = await navigator.serviceWorker.getRegistration(); const s = r && await r.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (e) {}
+    await db.auth.signOut(); location.hash = ""; done(null); });
+  on("mk", async () => {
+    const n = val("sw").replace(/\D/g, "").replace(/^(00)?226(?=\d{8}$)/, "");
+    done((await db.from("shops").insert({ name: val("sn"), city: val("sc"), whatsapp: "226" + n, ...(referrer() ? { referrer: referrer() } : {}) })).error, true);
+  });
+  on("saveprof", async () => {
+    const change = { name: val("en"), city: val("ec"), zones: val("ez") };
+    const file = $("av").files[0];
+    say("Envoi en cours…");
+    try { if (file) change.avatar = await shrink(file); } catch (e) { return say("Cette photo ne peut pas être lue. Essayez-en une autre."); }
+    done((await db.from("shops").update(change).eq("owner", user.id)).error);
+  });
+  on("savepay", async () => {
+    const num = id => val(id).replace(/\D/g, "") || null;
+    done((await db.from("shops").update({ om: num("om"), moov: num("mv") }).eq("owner", user.id)).error);
+  });
+  on("addp", async () => {
+    const files = [...$("pf").files].slice(0, 4);
+    say("Envoi en cours…");
+    let photo = null, extra = [];
+    try { const all = []; for (const f of files) all.push(await shrink(f)); photo = all[0] || null; extra = all.slice(1); } catch (e) { return say("Cette photo ne peut pas être lue. Essayez-en une autre."); }
+    done((await db.from("products").insert({ name: val("pn"), price: Number(val("pp")), category: $("pc").value, qty_total: val("ps") ? Number(val("ps")) : null, stock: val("ps") ? Number(val("ps")) : null, photo, extra, sizes: val("vs"), colors: val("vc") })).error);
+  });
+  $("account").querySelectorAll("[data-stock]").forEach(b => b.onclick = async () => {
+    const n = k => val(k + b.dataset.stock) === "" ? null : Number(val(k + b.dataset.stock));
+    done((await db.from("products").update({ qty_total: n("t"), stock: n("s") }).eq("id", b.dataset.stock)).error);
+  });
+  $("account").querySelectorAll("[data-setcat]").forEach(s => s.onchange = async () => done((await db.from("products").update({ category: s.value }).eq("id", s.dataset.setcat)).error));
+  $("account").querySelectorAll("[data-price]").forEach(b => b.onclick = async () => {
+    const price = Number(val("x" + b.dataset.price));
+    if (!Number.isInteger(price) || price < 1) return say("Entrez un prix en chiffres, sans virgule.");
+    await done((await db.from("products").update({ price, old_price: Number(val("o" + b.dataset.price)) || null }).eq("id", b.dataset.price)).error);
+  });
+  $("account").querySelectorAll("[data-photos]").forEach(i => i.onchange = async () => {
+    say("Envoi en cours…");
+    const all = [];
+    try { for (const f of [...i.files].slice(0, 4)) all.push(await shrink(f)); } catch (e) { return say("Une photo ne peut pas être lue. Essayez une capture d'écran."); }
+    if (all.length) await done((await db.from("products").update({ photo: all[0], extra: all.slice(1) }).eq("id", i.dataset.photos)).error);
+  });
+  $("account").querySelectorAll("[data-var]").forEach(b => b.onclick = async () => done((await db.from("products").update({ sizes: val("ts" + b.dataset.var), colors: val("tc" + b.dataset.var) }).eq("id", b.dataset.var)).error));
+  $("account").querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    if (!confirm("Supprimer ce produit ?")) return;
+    say("Suppression…");
+    const { data, error } = await db.from("products").delete().eq("id", b.dataset.del).select("id");
+    if (error || !data.length) return say("Erreur : " + (error ? error.message : "produit non supprimé. Déconnectez-vous, puis reconnectez-vous."));
+    await done(null); say("✅ Produit supprimé.");
+  });
+}
+route();
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-go]");
+  if (!b) return;
+  location.hash = { top: "", shops: "boutiques", account: "compte" }[b.dataset.go];
+  window.scrollTo(0, 0);
+});
+// Chaque espace est une page à part
+function setView() {
+  const h = location.hash.slice(1);
+  document.body.dataset.view = !h ? "home" : ["boutiques", "compte", "recherche", "regles", "favoris", "guide", "confidentialite"].includes(h) ? h : "shop";
+  window.scrollTo(0, 0);
+  if (h === "recherche") setTimeout(() => $("q") && $("q").focus(), 100);
+}
+window.addEventListener("hashchange", setView);
+setTimeout(setView, 0);
+if (db) load().then(() => { route(); return account(!location.hash).then(chat); });
+
+// Recherche de produits dans toutes les boutiques
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+document.addEventListener("input", e => {
+  if (e.target.id !== "q") return;
+  const q = plain(e.target.value.trim());
+  const found = q ? VENDORS.flatMap(v => v.products.filter(p => plain(p.name).includes(q)).map(p => ({ v, p }))) : [];
+  $("results").innerHTML = found.map(({ v, p }) => `<p><a class="btn" href="#${v.slug}">${p.name} · ${fmt(p.price)} · ${v.name}</a></p>`).join("")
+    || (q ? '<p class="muted">Aucun produit trouvé.</p>' : "");
+});
+
+// Messagerie privée entre un acheteur et une boutique
+let chatRun = 0;
+async function chat() {
+  const run = ++chatRun, box = $("chat"), shopId = location.hash.slice(1);
+  extras(shopId);
+  box.innerHTML = "";
+  if (!db || !VENDORS.slice(FIXED).some(v => v.slug === shopId)) return;
+  const { data: { session } } = await db.auth.getSession();
+  if (run !== chatRun) return;
+  if (!session) { box.innerHTML = '<h2>Messages</h2><p class="muted">Créez un compte ou connectez-vous dans <a href="#compte" style="color:var(--sun)">Mon compte</a> pour écrire au vendeur.</p>'; return; }
+  const me = session.user.id, owner = me === shopId;
+  box.innerHTML = `<h2>Messages</h2><div id="msgs"></div>${owner ? '<select id="to" aria-label="Client"></select>' : ""}<input id="msg" class="search" maxlength="500" placeholder="Votre message" aria-label="Votre message"><button class="btn" type="button" id="sendmsg">Envoyer</button><p class="muted" id="cmsg" role="status"></p>`;
+  const who = id => "Client " + id.slice(0, 4);
+  const refresh = async () => {
+    const { data, error } = await db.from("messages").select("*").eq("shop", shopId).order("id", { ascending: false }).limit(100);
+    if (run !== chatRun) return;
+    if (error) { $("cmsg").textContent = "Messages indisponibles : " + error.message; return; }
+    $("msgs").replaceChildren(...data.reverse().map(m => {
+      const p = document.createElement("p");
+      p.className = "bubble" + (m.sender === me ? " me" : "");
+      p.textContent = (m.sender === me ? "Moi" : m.sender === shopId ? "Vendeur" : who(m.buyer)) + (owner && m.sender === me ? " → " + who(m.buyer) : "") + " : " + m.body;
+      return p;
+    }));
+    if (owner) {
+      const sel = $("to"), old = sel.value;
+      sel.replaceChildren(...[...new Set(data.map(m => m.buyer))].map(id => new Option("Répondre à " + who(id), id)));
+      if ([...sel.options].some(o => o.value === old)) sel.value = old;
+    }
+  };
+  $("sendmsg").onclick = async () => {
+    const body = $("msg").value.trim(), buyer = owner ? $("to").value : me;
+    if (!body || !buyer) return;
+    const { error } = await db.from("messages").insert({ shop: shopId, buyer, body });
+    if (error) { $("cmsg").textContent = "Erreur : " + error.message; return; }
+    $("msg").value = ""; $("cmsg").textContent = ""; refresh();
+    const v = VENDORS.find(x => x.slug === shopId);
+    if (!owner && v) $("cmsg").innerHTML = `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${v.whatsapp}?text=${encodeURIComponent("Bonjour, je vous ai écrit sur JusteShop : " + location.href)}">Prévenir le vendeur sur WhatsApp</a>`;
+  };
+  await refresh();
+  const timer = setInterval(() => run !== chatRun ? clearInterval(timer) : document.hidden || refresh(), 10000);
+}
+window.addEventListener("hashchange", chat);
+
+// Alerte de nouveau message sur toutes les pages du site
+const notif = document.createElement("a");
+notif.className = "notif"; notif.hidden = true; notif.setAttribute("role", "status");
+document.body.appendChild(notif);
+const baseTitle = document.title.replace(/^\(\d+\) /, "");
+let lastAlert = 0;
+async function checkMessages() {
+  if (!db) return;
+  const { data: { session } } = await db.auth.getSession();
+  let fresh = [];
+  if (session) {
+    const me = session.user.id;
+    const { data } = await db.from("messages").select("id, shop").neq("sender", me).order("id", { ascending: false }).limit(50);
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem("vus-" + me)) || {}; } catch (e) {}
+    const here = location.hash.slice(1);
+    (data || []).forEach(m => { if (m.shop === here && !document.hidden && m.id > (seen[here] || 0)) seen[here] = m.id; });
+    try { localStorage.setItem("vus-" + me, JSON.stringify(seen)); } catch (e) {}
+    fresh = (data || []).filter(m => m.id > (seen[m.shop] || 0));
+  }
+  notif.hidden = !fresh.length;
+  document.title = (fresh.length ? "(" + fresh.length + ") " : "") + baseTitle;
+  if (!fresh.length) return;
+  notif.href = "#" + fresh[0].shop;
+  notif.textContent = "🔔 " + fresh.length + (fresh.length > 1 ? " nouveaux messages" : " nouveau message") + " · Ouvrir";
+  if (fresh[0].id > lastAlert) { lastAlert = fresh[0].id; if (navigator.vibrate) navigator.vibrate(200); }
+}
+notif.onclick = () => setTimeout(() => $("chat").scrollIntoView({ behavior: "smooth" }), 500);
+window.addEventListener("hashchange", checkMessages);
+setInterval(checkMessages, 15000);
+setTimeout(checkMessages, 2000);
+
+async function enablePush() {
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) return say("Ouvrez le site dans Chrome pour activer les notifications.");
+    if (await Notification.requestPermission() !== "granted") return say("Notifications refusées. Autorisez-les dans les réglages du navigateur.");
+    say("Activation…");
+    await navigator.serviceWorker.register("sw.js");
+    const reg = await navigator.serviceWorker.ready;
+    const { key } = await (await fetch("https://taqqmpwtzywbylazmnhu.supabase.co/functions/v1/notify")).json();
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    const { error } = await db.rpc("save_push", { s: sub.toJSON() });
+    say(error ? "Erreur : " + error.message : "✅ Notifications activées sur ce téléphone.");
+  } catch (e) { say("Activation impossible : " + e.message); }
+}
+
+// Enregistre chaque commande envoyée
+document.addEventListener("click", e => {
+  const a = e.target.closest("#send");
+  if (!db || !a || a.getAttribute("aria-disabled") !== "false") return;
+  const details = (new URL(a.href).searchParams.get("text") || "").slice(0, 2000);
+  db.from("orders").insert({ shop: location.hash.slice(1), details, subtotal: Number(a.dataset.sub), items: JSON.parse(a.dataset.items || "[]") }).then(({ error }) => {
+    if ($("payinfo")) $("payinfo").textContent = error ? "⚠️ Commande non enregistrée : " + error.message : "✅ Commande enregistrée.";
+  });
+});
+
+async function showOrders(shop) {
+  const { data, error } = await db.from("orders").select("*").eq("shop", shop).order("id", { ascending: false }).limit(30);
+  const box = $("orders");
+  if (!box) return;
+  if (error || !data.length) { box.textContent = error ? "Commandes indisponibles." : "Aucune commande pour l'instant."; return; }
+  box.replaceChildren(...data.map(o => {
+    const d = document.createElement("div"), p = document.createElement("p"), s = document.createElement("select");
+    d.className = "bubble";
+    p.style.whiteSpace = "pre-line";
+    p.textContent = "N° " + o.id + " · " + new Date(o.created_at).toLocaleDateString("fr-FR") + " · Frais : " + fmt(o.fee) + "\n" + o.details;
+    s.append(...["en attente", "vendue", "annulée"].map(x => new Option(x, x)));
+    s.value = o.status;
+    s.onchange = async () => { const r = await db.from("orders").update({ status: s.value }).eq("id", o.id); if (r.error) return say("Erreur : " + r.error.message); await load(); await account(); say("✅ Commande et stock mis à jour."); };
+    const k = document.createElement("select");
+    k.append(...["reçue", "en route", "livrée"].map(x => new Option("Suivi : " + x, x)));
+    k.value = o.track || "reçue";
+    k.onchange = async () => { const r = await db.from("orders").update({ track: k.value }).eq("id", o.id); say(r.error ? "Erreur : " + r.error.message : "✅ Suivi mis à jour."); };
+    const liv = document.createElement("button");
+    liv.type = "button"; liv.className = "mini"; liv.textContent = "🛵 Confier au livreur"; liv.onclick = () => sendCourier(o);
+    d.append(p, s, k, liv);
+    return d;
+  }));
+}
+
+// Actualise les commandes à chaque ouverture de Mon compte
+window.addEventListener("hashchange", async () => {
+  if (!db || location.hash !== "#compte") return;
+  const { data: { session } } = await db.auth.getSession();
+  if (session && $("orders")) showOrders(session.user.id);
+});
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "✅ Copié : " + b.dataset.copy; } catch (err) {}
+});
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]");
+  if (!b) return;
+  const found = VENDORS.flatMap(v => v.products.filter(p => (p.category || "Téléphones") === b.dataset.cat).map(p => ({ v, p })));
+  $("catres").innerHTML = found.map(({ v, p }) => `<p><a class="btn" href="#${v.slug}">${p.name} · ${fmt(p.price)} · ${v.name}</a></p>`).join("")
+    || '<p class="muted">Aucun produit dans cette catégorie pour l\'instant.</p>';
+});
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("#loc")) return;
+  const info = t => { if ($("locinfo")) $("locinfo").textContent = t; if ($("loc")) $("loc").textContent = t; };
+  if (!navigator.geolocation) return info("Position indisponible : écrivez votre quartier.");
+  info("Recherche de votre position…");
+  navigator.geolocation.getCurrentPosition(pos => {
+    gps = "https://maps.google.com/?q=" + pos.coords.latitude.toFixed(5) + "," + pos.coords.longitude.toFixed(5);
+    info("✅ Position ajoutée (précision : environ " + Math.round(pos.coords.accuracy) + " m).");
+    if ($("ref")) $("ref").dispatchEvent(new Event("input"));
+  }, err => info(err.code === 1 ? "❌ Localisation bloquée pour ce site" : "❌ Position introuvable. Activez le GPS et réessayez"), { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 });
+});
+window.addEventListener("hashchange", () => { gps = ""; });
+
+// Cocher la case des frais demande aussi la position
+document.addEventListener("change", e => {
+  if (e.target.id === "agree" && e.target.checked && !gps && $("loc")) $("loc").click();
+});
+
+// Installation sur l'écran d'accueil
+let installEvent = null;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; $("install").hidden = false; });
+$("install").onclick = async () => { if (!installEvent) return; installEvent.prompt(); await installEvent.userChoice; installEvent = null; $("install").hidden = true; };
+
+
+// Toucher une miniature affiche la photo en grand
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-thumb]");
+  if (!b) return;
+  const main = b.closest(".card").querySelector("img.photo");
+  if (main) main.src = b.querySelector("img").src;
+});
+
+async function showBuys(me) {
+  const { data } = await db.from("orders").select("*").eq("buyer", me).order("id", { ascending: false }).limit(10);
+  if (!data || !data.length || $("buys")) return;
+  const box = document.createElement("div"); box.id = "buys";
+  box.innerHTML = "<h3>Mes achats</h3>";
+  data.forEach(o => { const p = document.createElement("p"); p.className = "bubble"; p.textContent = "N° " + o.id + " · " + fmt(o.subtotal) + " · " + (o.status === "annulée" ? "annulée" : o.track || "reçue"); box.appendChild(p); });
+  $("account").appendChild(box);
+}
+let extraRun = 0;
+async function extras(shop) {
+  const run = ++extraRun, box = $("extra");
+  box.innerHTML = "";
+  if (!db || !VENDORS.slice(FIXED).some(v => v.slug === shop)) return;
+  const { data } = await db.from("reviews").select("*").eq("shop", shop).limit(20);
+  const { data: { session } } = await db.auth.getSession();
+  if (run !== extraRun) return;
+  box.innerHTML = `<h2>Avis</h2><div id="rlist"></div>${session && session.user.id !== shop ? '<select id="stars" class="search" aria-label="Note"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select><input id="rtext" class="search" maxlength="300" placeholder="Mon avis"><button type="button" class="btn" id="rsend">Publier mon avis</button>' : '<p class="muted">Connectez-vous comme acheteur pour noter.</p>'}<p><button type="button" id="report">🚩 Signaler cette boutique</button></p><p class="muted" id="xmsg" role="status"></p>`;
+  (data || []).forEach(r => { const p = document.createElement("p"); p.className = "bubble"; p.textContent = "★".repeat(r.stars) + " " + r.comment; $("rlist").appendChild(p); });
+  if ($("rsend")) $("rsend").onclick = async () => {
+    const r = await db.from("reviews").upsert({ shop, author: session.user.id, stars: Number($("stars").value), comment: $("rtext").value.trim() });
+    if (r.error) return $("xmsg").textContent = "Erreur : " + r.error.message;
+    await load(); route(); extras(shop);
+  };
+  $("report").onclick = async () => {
+    const reason = prompt("Quel est le problème avec cette boutique ?");
+    if (!reason) return;
+    const r = await db.from("reports").insert({ shop, reason: reason.slice(0, 300) });
+    $("xmsg").textContent = r.error ? "Erreur : " + r.error.message : "✅ Signalement envoyé à JusteShop.";
+  };
+}
+
+// Espace vendeur : un menu, une rubrique à la fois
+const TABS = { "Mon profil": "👤 Mon profil", "Paiement": "💳 Paiement", "Ajouter un produit": "➕ Ajouter", "Nouveau produit": "➕ Ajouter", "Mes produits": "📦 Mes produits", "Mes commandes": "🧾 Commandes", "Changer mon mot de passe": "⚙️ Réglages" };
+let openTab = "Mon profil";
+function organise() {
+  const box = $("account"), menu = document.createElement("div");
+  menu.className = "tabs";
+  const heads = [...box.querySelectorAll(":scope > h3")].filter(h => TABS[h.textContent]);
+  const panels = [];
+  heads.forEach(h => {
+    const name = h.textContent, nodes = [];
+    for (let n = h.nextSibling; n && n.nodeName !== "H3" && n.id !== "amsg"; n = n.nextSibling) nodes.push(n);
+    if (name === "Ajouter un produit" && !nodes.some(n => n.nodeType === 1)) return h.remove();
+    const panel = document.createElement("div");
+    panel.className = "panel"; panel.dataset.tab = name;
+    h.before(panel); panel.append(h, ...nodes); h.textContent = TABS[name];
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = TABS[name]; b.dataset.open = name;
+    menu.appendChild(b); panels.push(panel);
+  });
+  if (!panels.length) return;
+  panels[0].before(menu);
+  const show = name => {
+    openTab = panels.some(p => p.dataset.tab === name) ? name : panels[0].dataset.tab;
+    panels.forEach(p => { p.hidden = p.dataset.tab !== openTab; });
+    [...menu.children].forEach(b => b.classList.toggle("on", b.dataset.open === openTab));
+  };
+  menu.onclick = e => { const b = e.target.closest("[data-open]"); if (b) show(b.dataset.open); };
+  show(openTab);
+}
+
+// Retour depuis l'e-mail de récupération : choisir un nouveau mot de passe
+if (db) db.auth.onAuthStateChange(event => {
+  if (event !== "PASSWORD_RECOVERY") return;
+  setTimeout(async () => {
+    const password = prompt("Nouveau mot de passe (6 caractères minimum)");
+    if (!password) return;
+    const { error } = await db.auth.updateUser({ password });
+    alert(error ? "Erreur : " + error.message : "Mot de passe changé.");
+    location.hash = "compte";
+  }, 0);
+});
+
+function favs() { try { return JSON.parse(localStorage.getItem("favoris")) || []; } catch (e) { return []; } }
+function showFavs() {
+  if (location.hash !== "#favoris") return;
+  const found = favs().map(k => { const [s, id] = k.split(":"), v = VENDORS.find(x => x.slug === s); return v && { v, p: v.products.find(x => x.id === +id) }; }).filter(x => x && x.p);
+  $("favlist").innerHTML = found.map(({ v, p }) => `<p><a class="btn" href="#${v.slug}">${p.name} · ${fmt(p.price)} · ${v.name}</a></p>`).join("") || '<p class="muted">Aucun favori pour l’instant.</p>';
+}
+window.addEventListener("hashchange", showFavs);
+document.addEventListener("click", async e => {
+  const f = e.target.closest("[data-fav]"), s = e.target.closest("[data-share]");
+  if (f) {
+    const k = f.dataset.fav, list = favs(), on = !list.includes(k);
+    try { localStorage.setItem("favoris", JSON.stringify(on ? [...list, k] : list.filter(x => x !== k))); } catch (err) {}
+    f.textContent = on ? "❤️ Favori" : "🤍 Favori";
+  }
+  if (s) {
+    const [slug, id] = s.dataset.share.split(":"), v = VENDORS.find(x => x.slug === slug), p = v.products.find(x => x.id === +id);
+    const text = p.name + " · " + fmt(p.price) + " chez " + v.name + " : " + SITE_URL + "?p=" + id + "#" + slug;
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
+});
+// Arrivée par un lien de produit : on le met en vue
+function focusProduct() {
+  const el = $("prod-" + new URLSearchParams(location.search).get("p"));
+  if (el) { const c = el.closest(".card"); c.style.outline = "3px solid #f5b631"; c.scrollIntoView({ block: "center" }); }
+}
+setTimeout(() => { showFavs(); focusProduct(); }, 2500);
+
+// Des actions plus simples : gros boutons, aperçus, livraison sans code à taper
+function simplify() {
+  const el = (tag, props) => Object.assign(document.createElement(tag), props);
+  const tile = (input, text) => {
+    const label = el("label", { className: "tile-btn", htmlFor: input.id, textContent: text });
+    input.classList.add("off"); input.before(label);
+    const old = $("account").querySelector(`label[for="${input.id}"]:not(.tile-btn)`);
+    if (old) old.classList.add("off");
+    return label;
+  };
+  if ($("role")) {
+    const wrap = el("div", { className: "tabs" });
+    [["buyer", "🛒 Je veux acheter"], ["seller", "🏪 Je veux vendre"]].forEach(([v, text]) => {
+      const b = el("button", { type: "button", textContent: text, className: v === $("role").value ? "on" : "" });
+      b.onclick = () => { $("role").value = v; [...wrap.children].forEach(x => x.classList.toggle("on", x === b)); };
+      wrap.appendChild(b);
+    });
+    $("role").closest("p").classList.add("off"); $("role").closest("p").before(wrap);
+  }
+  ["pw", "npw"].forEach(id => {
+    if (!$(id)) return;
+    const b = el("button", { type: "button", className: "mini", textContent: "👁 Voir le mot de passe" });
+    b.onclick = () => { $(id).type = $(id).type === "password" ? "text" : "password"; };
+    $(id).after(b);
+  });
+  if ($("av")) { tile($("av"), "📷 Toucher pour changer ma photo"); $("av").onchange = () => $("saveprof").click(); }
+  if ($("pf")) {
+    const label = tile($("pf"), "📷 Ajouter des photos (jusqu’à 4)"), view = el("div", { className: "thumbs" });
+    $("pf").after(view);
+    $("pf").onchange = () => {
+      const files = [...$("pf").files].slice(0, 4);
+      label.textContent = files.length ? "✅ " + files.length + " photo(s) · Toucher pour changer" : "📷 Ajouter des photos (jusqu’à 4)";
+      view.replaceChildren(...files.map(f => { const i = el("img", { src: URL.createObjectURL(f), alt: "" }); return i; }));
+    };
+  }
+  if ($("ez")) {
+    const box = el("div", {});
+    box.innerHTML = `<h4>🛵 Mes frais de livraison</h4><div id="zl"></div><input id="zq" placeholder="Quartier (ex. Pissy)" aria-label="Quartier"><input id="zp" type="number" min="0" placeholder="Prix en FCFA" aria-label="Prix"><button type="button" class="btn" id="zadd">➕ Ajouter ce quartier</button>`;
+    const p = $("ez").closest("p"); p.classList.add("off"); p.before(box);
+    const list = () => $("ez").value.split(",").map(x => x.trim()).filter(Boolean);
+    const save = items => { $("ez").value = items.join(", "); $("saveprof").click(); };
+    $("zl").replaceChildren(...list().map((z, i) => {
+      const b = el("button", { type: "button", className: "mini", textContent: z.replace(":", " : ") + " FCFA  ✕" });
+      b.onclick = () => save(list().filter((_, j) => j !== i));
+      return b;
+    }));
+    $("zadd").onclick = () => {
+      const q = $("zq").value.replace(/[,:]/g, " ").trim(), price = $("zp").value;
+      if (!q || !/^\d+$/.test(price)) return say("Écrivez le quartier et son prix en chiffres.");
+      save([...list(), q + ":" + price]);
+    };
+  }
+}
+
+// Recharge la dernière version publiée
+$("maj").onclick = async () => {
+  $("maj").textContent = "Mise à jour…";
+  try { await fetch(location.pathname, { cache: "reload" }); const r = await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (e) {}
+  location.reload();
+};
+
+// Parrainage, suppression de compte
+const ref = new URLSearchParams(location.search).get("ref");
+if (ref && /^[0-9a-f-]{36}$/.test(ref)) { try { localStorage.setItem("parrain", ref); } catch (e) {} }
+function referrer() { try { return localStorage.getItem("parrain"); } catch (e) { return null; } }
+async function more(user, mine) {
+  if (!user || $("delacc")) return;
+  const home = $("account").querySelector('[data-tab="Changer mon mot de passe"]') || $("account");
+  const box = document.createElement("div");
+  box.innerHTML = (mine ? '<h4>🤝 Parrainage</h4><p id="refcount"></p><button type="button" class="btn" id="invite">Inviter un vendeur</button>' : "") + '<p><button type="button" class="btn danger" id="delacc">Supprimer mon compte</button></p>';
+  home.appendChild(box);
+  if (mine) {
+    $("invite").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent("Je vends sur JusteShop, créez aussi votre boutique : " + SITE_URL + "?ref=" + user.id + "#compte"), "_blank", "noopener");
+    db.from("shops").select("owner", { count: "exact", head: true }).eq("referrer", user.id).then(({ count }) => { if ($("refcount")) $("refcount").textContent = "Vendeurs invités : " + (count || 0); });
+  }
+  $("delacc").onclick = async () => {
+    if (prompt("Suppression définitive. Écrivez SUPPRIMER pour confirmer.") !== "SUPPRIMER") return;
+    const files = await db.storage.from("photos").list(user.id, { limit: 1000 });
+    if (files.data && files.data.length) await db.storage.from("photos").remove(files.data.map(f => user.id + "/" + f.name));
+    const { error } = await db.rpc("delete_my_account");
+    if (error) return say("Erreur : " + error.message);
+    await db.auth.signOut({ scope: "local" });
+    alert("Votre compte est supprimé."); location.replace(location.pathname);
+  };
+}
+// Reçu de la dernière commande
+document.addEventListener("click", e => {
+  const a = e.target.closest("#send");
+  if (!a || a.getAttribute("aria-disabled") !== "false") return;
+  const text = "🧾 Reçu de commande JusteShop · " + new Date().toLocaleString("fr-FR") + "\n" + (new URL(a.href).searchParams.get("text") || "") + "\n(Ce reçu n’est pas une preuve de paiement.)";
+  let b = $("receipt");
+  if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "receipt"; b.className = "btn sun"; b.textContent = "🧾 Partager mon reçu"; a.after(b); }
+  b.onclick = () => navigator.share ? navigator.share({ text }).catch(() => {}) : window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+});
+// Alerte de nouvelle commande pour le vendeur
+const sale = document.createElement("a");
+sale.className = "notif sale"; sale.hidden = true; sale.href = "#compte";
+document.body.appendChild(sale);
+async function checkOrders() {
+  if (!db) return;
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) { sale.hidden = true; return; }
+  const me = session.user.id;
+  const { data } = await db.from("orders").select("id").eq("shop", me).order("id", { ascending: false }).limit(1);
+  if (!data || !data.length) return;
+  let seen = 0;
+  try { seen = +localStorage.getItem("cmd-" + me) || 0; } catch (e) {}
+  if (data[0].id > seen && sale.hidden) { sale.hidden = false; sale.textContent = "🛍️ Nouvelle commande ! Toucher pour voir"; if (navigator.vibrate) navigator.vibrate([300, 150, 300]); }
+  sale.onclick = () => { try { localStorage.setItem("cmd-" + me, data[0].id); } catch (e) {} sale.hidden = true; openTab = "Mes commandes"; showOrders(me); };
+}
+setInterval(checkOrders, 20000);
+setTimeout(checkOrders, 3000);
+
+// Code promo côté acheteur
+document.addEventListener("click", async e => {
+  if (!e.target.closest("#applypromo") || !db) return;
+  const shop = location.hash.slice(1);
+  const { data } = await db.rpc("check_promo", { p_shop: shop, p_code: $("promo").value });
+  promo = { shop, pct: data || 0 };
+  $("promoinfo").textContent = data ? "✅ Remise de " + data + " % appliquée." : "Code non valable.";
+  $("ref").dispatchEvent(new Event("input"));
+});
+// Outils du vendeur : statistiques, codes promo, livreurs
+let couriers = [];
+async function tools(me) {
+  const panel = $("account").querySelector('[data-tab="Mes commandes"]');
+  if (!panel || $("tools")) return;
+  const box = document.createElement("div"); box.id = "tools";
+  box.innerHTML = '<h4>📊 Mes 7 derniers jours</h4><p id="stats" style="white-space:pre-line"></p><h4>🏷️ Codes promo</h4><div id="plist"></div><input id="pcode" maxlength="15" placeholder="Code (ex. FETE10)" aria-label="Code"><input id="ppct" type="number" min="1" max="50" placeholder="Remise en %" aria-label="Remise"><button type="button" class="btn" id="padd">Créer le code</button><h4>🛵 Mes livreurs</h4><div id="clist"></div><input id="cname" placeholder="Nom du livreur" aria-label="Nom"><input id="cnum" type="tel" placeholder="WhatsApp (8 chiffres)" aria-label="Numéro"><button type="button" class="btn" id="cadd">Ajouter le livreur</button>';
+  panel.appendChild(box);
+  const since = new Date(Date.now() - 7 * 864e5).toISOString();
+  const [o, pr, c] = await Promise.all([db.from("orders").select("*").eq("shop", me).gte("created_at", since), db.from("promos").select("*").eq("shop", me), db.from("couriers").select("*").eq("owner", me)]);
+  const orders = (o.data || []).filter(x => x.status !== "annulée"), sold = orders.filter(x => x.status === "vendue"), count = {};
+  orders.forEach(x => (Array.isArray(x.items) ? x.items : []).forEach(i => { count[i.id] = (count[i.id] || 0) + Number(i.q); }));
+  const mine = VENDORS.find(v => v.slug === me);
+  const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, q]) => { const p = mine && mine.products.find(x => x.id === +id); return p && p.name + " (" + q + ")"; }).filter(Boolean);
+  $("stats").textContent = orders.length + " commandes, " + sold.length + " vendues\nVentes : " + fmt(sold.reduce((s, x) => s + x.subtotal, 0)) + "\nLes plus demandés : " + (top.join(", ") || "aucun pour l’instant");
+  const redo = () => { box.remove(); tools(me); };
+  const act = async q => { const { error } = await q; if (error) return say("Erreur : " + error.message); redo(); };
+  const chip = (text, q) => { const b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.textContent = text + "  ✕"; b.onclick = () => act(q()); return b; };
+  $("plist").replaceChildren(...(pr.data || []).map(x => chip(x.code + " -" + x.percent + " %", () => db.from("promos").delete().eq("shop", me).eq("code", x.code))));
+  couriers = c.data || [];
+  $("clist").replaceChildren(...couriers.map(x => chip(x.name, () => db.from("couriers").delete().eq("id", x.id))));
+  $("padd").onclick = () => act(db.from("promos").upsert({ shop: me, code: $("pcode").value.trim().toUpperCase(), percent: Number($("ppct").value) }));
+  $("cadd").onclick = () => act(db.from("couriers").insert({ name: $("cname").value.trim(), whatsapp: "226" + $("cnum").value.replace(/\D/g, "").replace(/^(00)?226(?=\d{8}$)/, "") }));
+}
+function sendCourier(o) {
+  if (!couriers.length) return say("Ajoutez d’abord un livreur, en bas de Commandes.");
+  const n = couriers.length === 1 ? 1 : Number(prompt("Quel livreur ?\n" + couriers.map((c, i) => (i + 1) + ". " + c.name).join("\n")));
+  const c = couriers[n - 1];
+  if (c) window.open("https://wa.me/" + c.whatsapp + "?text=" + encodeURIComponent("Livraison JusteShop n° " + o.id + "\n" + o.details), "_blank", "noopener");
+}
+
+// Tailles et couleurs
+const pick = id => ($(id) && $(id).value) || "";
+function choiceOk(p) { return (!p.sizes || !!pick("size-" + p.id)) && (!p.colors || !!pick("color-" + p.id)); }
+function choiceText(p) { const c = [pick("size-" + p.id), pick("color-" + p.id)].filter(Boolean).join(", "); return c ? " (" + c + ")" : ""; }
+let city = "";
+function decorate() {
+  const v = VENDORS.find(x => x.slug === location.hash.slice(1));
+  if (v) {
+    v.products.forEach(p => {
+      const anchor = $("prod-" + p.id);
+      if (!anchor || anchor.dataset.done) return;
+      anchor.dataset.done = 1;
+      [["size-", p.sizes, "Choisir la taille"], ["color-", p.colors, "Choisir la couleur"]].forEach(([k, list, label]) => {
+        const items = (list || "").split(",").map(x => x.trim()).filter(Boolean);
+        if (!items.length) return;
+        const s = document.createElement("select");
+        s.id = k + p.id; s.className = "search";
+        s.append(new Option(label, ""), ...items.map(x => new Option(x, x)));
+        s.onchange = () => $("ref") && $("ref").dispatchEvent(new Event("input"));
+        anchor.before(s);
+      });
+    });
+    if (v.closed && $("payinfo") && !$("closed")) $("payinfo").insertAdjacentHTML("beforebegin", '<p id="closed" class="soldout">🔒 Boutique fermée pour le moment.</p>');
+  }
+  // filtre par ville
+  const shops = $("shops");
+  if (!shops) return;
+  const cities = [...new Set(VENDORS.map(x => x.city))].sort();
+  let s = $("city");
+  if (!s && cities.length) {
+    s = document.createElement("select"); s.id = "city"; s.className = "search";
+    s.append(new Option("📍 Toutes les villes", ""), ...cities.map(x => new Option(x, x)));
+    s.value = cities.includes(city) ? city : "";
+    s.onchange = () => { city = s.value; decorate(); };
+    shops.querySelector("h2").after(s);
+  }
+  shops.querySelectorAll("a.vendor").forEach(a => {
+    const x = VENDORS.find(y => a.getAttribute("href") === "#" + y.slug), show = !city || (x && x.city === city);
+    a.style.display = show ? "" : "none";
+  });
+}
+new MutationObserver(decorate).observe($("app"), { childList: true, subtree: true });
+decorate();
+// Commander à nouveau
+const history_ = () => { try { return JSON.parse(localStorage.getItem("achats")) || []; } catch (e) { return []; } };
+document.addEventListener("click", e => {
+  const a = e.target.closest("#send");
+  if (a && a.getAttribute("aria-disabled") === "false") {
+    const entry = { shop: location.hash.slice(1), items: JSON.parse(a.dataset.items || "[]"), date: new Date().toLocaleDateString("fr-FR") };
+    try { localStorage.setItem("achats", JSON.stringify([entry, ...history_()].slice(0, 5))); } catch (err) {}
+  }
+  const r = e.target.closest("[data-again]");
+  if (!r) return;
+  const old = history_()[+r.dataset.again];
+  location.hash = old.shop;
+  setTimeout(() => old.items.forEach(i => {
+    const anchor = $("prod-" + i.id), plus = anchor && anchor.closest(".card").querySelector('[data-d="1"]');
+    for (let n = 0; plus && n < i.q; n++) plus.click();
+  }), 600);
+});
+function showAgain() {
+  if (location.hash !== "#favoris") return;
+  let box = $("again");
+  if (!box) { box = document.createElement("div"); box.id = "again"; $("favoris").appendChild(box); }
+  box.innerHTML = "<h3>🔁 Commander à nouveau</h3>" + (history_().map((h, i) => { const v = VENDORS.find(x => x.slug === h.shop); return v ? `<p><button type="button" class="btn" data-again="${i}">${v.name} · ${clean(h.date)}</button></p>` : ""; }).join("") || '<p class="muted">Aucun achat sur ce téléphone.</p>');
+}
+window.addEventListener("hashchange", showAgain);
+setTimeout(showAgain, 2600);
+// Boutique fermée ou ouverte
+function closeSwitch(mine) {
+  const panel = $("account").querySelector('[data-tab="Mon profil"]');
+  if (!panel || $("toggleshop")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.id = "toggleshop"; b.className = "btn sun";
+  b.textContent = mine.closed ? "🔓 Rouvrir ma boutique" : "🔒 Fermer ma boutique (congé)";
+  b.onclick = async () => {
+    const { error } = await db.from("shops").update({ closed: !mine.closed }).eq("owner", mine.slug);
+    if (error) return say("Erreur : " + error.message);
+    await load(); await account(); route();
+  };
+  panel.appendChild(b);
+}
+// Annonce de JusteShop
+if (db) db.from("announce").select("message").eq("id", 1).maybeSingle().then(({ data }) => {
+  if (!data || !data.message.trim()) return;
+  const p = document.createElement("p");
+  p.className = "rules-top"; p.style.display = "block"; p.textContent = "📢 " + data.message;
+  document.querySelector(".menu").after(p);
+});
+</script>
+</body>
+</html>
